@@ -11,14 +11,28 @@
       "speakerLine": "The Round Table is a symbol of equality and unity among my knights. Each knight has an equal voice, and we strive to uphold justice and honor.",
       "context": "Discussing the Round Table and its significance.",
       "rapportDelta": 1,
-      "options": ["round_table"]
+      "options": ["round_table", "excalibur"]
     },
     "excalibur": {
-      "keywords": ["excalibur", "sword"],
+      "keywords": ["excalibur"],
       "speakerLine": "Excalibur is the sword of destiny, bestowed upon me by the Lady of the Lake. It symbolizes my right to rule and the burden of leadership.",
       "context": "Talking about Excalibur and its importance.",
       "rapportDelta": 1,
-      "options": ["excalibur"]
+      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
+    },
+    "lady_of_the_lake": {
+      "keywords": ["lady of the lake", "lake"],
+      "speakerLine": "The Lady of the Lake is a mystical figure who granted me Excalibur. She represents the magical and mysterious aspects of our world.",
+      "context": "Discussing the Lady of the Lake and her role in Arthurian legend.",
+      "rapportDelta": 1,
+      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
+    },
+    "sword_in_the_stone": {
+      "keywords": ["sword in the stone", "stone"],
+      "speakerLine": "The Sword in the Stone was a test of my worthiness to be king. Only the true king could pull it from the stone, and I was able to do so.",
+      "context": "Talking about the Sword in the Stone and its significance.",
+      "rapportDelta": 1,
+      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
     }
   },
   "fallback": {
