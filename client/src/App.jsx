@@ -71,8 +71,8 @@ return (
     <main className="app-container">
       <header className="app-header">
         <div>
-          <h1>👑 {figureName}</h1>
-          <p className="subtitle">King of Camelot • Historical Dialogue</p>
+          <h1>👑 {figureName} 👑</h1>
+          <p className="subtitle">King of Camelot • Interactive Conversation</p>
         </div>
         <p className="rapport-badge">
           <strong>Rapport:</strong> {state.rapport}
