@@ -1,20 +1,29 @@
 {
   "figureName": "King Arthur",
-  "initialState": { "rapport": 0 },
+  "initialState": { "rapport": 0, "currentTopic": "root" },
   "greeting": "Welcome, traveler. What brings you to Camelot?",
-  "topics": [
-    {
-      "id": "round_table",
+  "topics": {
+    "root": {
+      "options": ["round_table", "excalibur"]
+    },
+    "round_table": {
       "keywords": ["round table", "knight", "knights"],
       "speakerLine": "The Round Table is a symbol of equality and unity among my knights. Each knight has an equal voice, and we strive to uphold justice and honor.",
       "context": "Discussing the Round Table and its significance.",
-      "rapportDelta": 1
+      "rapportDelta": 1,
+      "options": ["round_table"]
+    },
+    "excalibur": {
+      "keywords": ["excalibur", "sword"],
+      "speakerLine": "Excalibur is the sword of destiny, bestowed upon me by the Lady of the Lake. It symbolizes my right to rule and the burden of leadership.",
+      "context": "Talking about Excalibur and its importance.",
+      "rapportDelta": 1,
+      "options": ["excalibur"]
     }
-  ],
-
+  },
   "fallback": {
-  "speakerLine": "Speak plainly, traveler. Ask me of the Round Table.",
+  "speakerLine": "Speak plainly, traveler.",
   "context": "Try asking about the Round Table.",
   "rapportDelta": 0
-}
+  }
 }

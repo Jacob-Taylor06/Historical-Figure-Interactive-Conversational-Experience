@@ -34,11 +34,27 @@ app.post("/api/conversation/step", (req, res) => {
 
   const cleanMessage = message.toLowerCase().trim();
 
-  const matchedTopic = data.topics.find((topic) =>
-    topic.keywords.some((keyword) => cleanMessage.includes(keyword.toLowerCase()))
-  );
+  const currentTopic = data.topics[session.state.currentTopic];
+  const optionIds = currentTopic?.options || [];
 
-  const responseObj = matchedTopic || data.fallback;
+  const matchedTopicId = optionIds.find((optionId) => {
+    const topic = data.topics[optionId];
+    return topic?.keywords?.some((keyword) => 
+      cleanMessage.includes(keyword.toLowerCase())
+  );
+});
+
+  if (matchedTopicId) {
+    session.state.currentTopic = matchedTopicId;
+  }
+
+  const responseObj = matchedTopicId
+    ? data.topics[matchedTopicId]
+    : data.fallback || {
+      speakerLine: "Speak plainly, traveler.",
+      context: "Try another topic.",
+      rapportDelta: 0,
+    }
   session.state.rapport += responseObj.rapportDelta || 0;
 
   res.json({
