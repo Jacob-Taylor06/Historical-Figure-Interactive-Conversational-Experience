@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import "./App.css";
 
 function App() {
@@ -9,6 +9,8 @@ function App() {
   const [state, setState] = useState({ rapport: 0 });
   const [inputText, setInputText] = useState("");
   const [error, setError] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const chatEndRef = useRef(null);
 
   async function startSession() {
     setError("");
@@ -28,6 +30,10 @@ function App() {
     startSession();
   }, []);
 
+  useEffect(() => {
+      chatEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }, [messages, isTyping]);
+
   async function handleSend(e) {
     e.preventDefault();
     if (!inputText.trim()) return;
@@ -35,6 +41,8 @@ function App() {
     const userMessage = inputText.trim();
     setInputText("");
     setError("");
+    setMessages((prev) => [...prev, { sender: "You", text: userMessage }]);
+    setIsTyping(true);
 
     const response = await fetch("http://localhost:3001/api/conversation/step", {
       method: "POST",
@@ -44,15 +52,17 @@ function App() {
 
     const payload = await response.json();
     if (!response.ok) {
+      setIsTyping(false);
       setError(payload.error || "Something went wrong");
       return;
     }
 
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setIsTyping(false);
     setState(payload.state);
     setContextNote(payload.context);
     setMessages((prev) => [
       ...prev,
-      { sender: "You", text: userMessage },
       { sender: figureName, text: payload.speakerLine },
     ]);
   }
@@ -80,6 +90,12 @@ return (
             <strong>{msg.sender}:</strong> {msg.text}
           </p>
         ))}
+        {isTyping && (
+          <p className="msg msg-arthur">
+            <strong>{figureName}:</strong> <em>Typing...</em>
+          </p>
+        )}
+        <div ref={chatEndRef} />
       </div>
 
       {contextNote && <p className="context-note">📜 {contextNote}</p>}
