@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./App.css";
 
 function App() {
   const [sessionId, setSessionId] = useState("");
@@ -56,53 +57,47 @@ function App() {
     ]);
   }
 
-  return (
-    <main style={{ maxWidth: "680px", margin: "2rem auto", fontFamily: "sans-serif" }}>
-      <h1>{figureName}</h1>
-      <p>
-        <strong>Rapport:</strong> {state.rapport}
-      </p>
+return (
+    <main className="app-container">
+      <header className="app-header">
+        <div>
+          <h1>👑 {figureName}</h1>
+          <p className="subtitle">King of Camelot • Historical Dialogue</p>
+        </div>
+        <p className="rapport-badge">
+          <strong>Rapport:</strong> {state.rapport}
+        </p>
+      </header>
 
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
-      <div
-        style={{
-          border: "1px solid #ccc",
-          borderRadius: "8px",
-          padding: "1rem",
-          minHeight: "260px",
-          maxHeight: "380px",
-          overflowY: "auto",
-          marginBottom: "1rem",
-        }}
-      >
+      <div className="chat-box">
         {messages.map((msg, index) => (
-          <p key={index} style={{ marginBottom: "0.75rem" }}>
+          <p
+            key={index}
+            className={msg.sender === figureName ? "msg msg-arthur" : "msg msg-user"}
+          >
             <strong>{msg.sender}:</strong> {msg.text}
           </p>
         ))}
       </div>
 
-      {contextNote && (
-        <p style={{ fontStyle: "italic", color: "#444", marginBottom: "1rem" }}>
-          {contextNote}
-        </p>
-      )}
+      {contextNote && <p className="context-note">📜 {contextNote}</p>}
 
-      <form onSubmit={handleSend} style={{ display: "flex", gap: "0.5rem" }}>
+      <form onSubmit={handleSend} className="chat-form">
         <input
           type="text"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Speak to King Arthur..."
-          style={{ flex: 1, padding: "0.6rem" }}
+          className="chat-input"
         />
-        <button type="submit" style={{ padding: "0.6rem 1.2rem" }}>
+        <button type="submit" className="btn-send">
           Send
         </button>
       </form>
 
-      <button onClick={startSession} style={{ marginTop: "1rem" }}>
+      <button onClick={startSession} className="btn-restart">
         Restart Conversation
       </button>
     </main>
