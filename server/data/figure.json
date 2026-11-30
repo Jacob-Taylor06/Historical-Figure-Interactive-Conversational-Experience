@@ -4,19 +4,33 @@
   "greeting": "Welcome, traveler. What brings you to Camelot?",
   "topics": {
     "root": {
-      "options": ["round_table", "excalibur"]
+      "options": ["greeting", "round_table", "excalibur"]
+    },
+    "greeting": {
+      "keywords": ["hello", "hi", "greetings", "who", "how are you"],
+      "speakerLine": "Greetings, traveler. I am King Arthur, ruler of Camelot, leader of the knights of the Round Table. How may I assist you on your journey?",
+      "context": "Try asking about Excalibur, the Round Table, or Merlin",
+      "rapportDelta": 1,
+      "options": ["round_table", "excalibur", "merlin"]
     },
     "round_table": {
       "keywords": ["round table", "knight", "knights"],
       "speakerLine": "The Round Table is a symbol of equality and unity among my knights. Each knight has an equal voice, and we strive to uphold justice and honor.",
-      "context": "Discussing the Round Table and its significance.",
+      "context": "Try asking about my knights",
       "rapportDelta": 1,
       "options": ["round_table", "excalibur"]
     },
     "excalibur": {
       "keywords": ["excalibur"],
       "speakerLine": "Excalibur is the sword of destiny, bestowed upon me by the Lady of the Lake. It symbolizes my right to rule and the burden of leadership.",
-      "context": "Talking about Excalibur and its importance.",
+      "context": "Try asking about the lady of the lake, Merlin, or the sword in the stone",
+      "rapportDelta": 1,
+      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table", "merlin_excalibur"]
+    },
+    "scabbard": {
+      "keywords": ["scabbard"],
+      "speakerLine": "The scabbard of Excalibur is just as important as the sword itself. It protects the wielder from harm and symbolizes the responsibility that comes with power.",
+      "context": "Discussing the scabbard of Excalibur and its significance.",
       "rapportDelta": 1,
       "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
     },
@@ -33,11 +47,25 @@
       "context": "Talking about the Sword in the Stone and its significance.",
       "rapportDelta": 1,
       "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
+    },
+    "melin": {
+      "keywords": ["merlin", "wizard"],
+      "speakerLine": "Merlin is my trusted advisor and the greatest wizard of the age. His wisdom and magic guide me in my quest.",
+      "context": "Discussing Merlin and his role in Arthurian legend.",
+      "rapportDelta": 1,
+      "options": ["merlin", "wizard", "magic", "round_table"]
+    },
+    "merlin_excalibur": {
+      "keywords": ["merlin", "excalibur", "help"],
+      "speakerLine": "When my first blade shattered in battle, Merlin led me to the hidden lake where the Lady of the Lake rose from the waters to grant me Excalibur—and warned me to guard its scabbard above all else.",
+      "context": "Discussing Merlin's influence on Arthur's life and the acquisition of Excalibur.",
+      "rapportDelta": 1,
+      "options": ["merlin", "excalibur", "lady_of_the_lake", "round_table"]
     }
   },
   "fallback": {
   "speakerLine": "Speak plainly, traveler.",
-  "context": "Try asking about the Round Table.",
+  "context": "Try asking about a suggested topic from a previous response.",
   "rapportDelta": 0
   }
 }
