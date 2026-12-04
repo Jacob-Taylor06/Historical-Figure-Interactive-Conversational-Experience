@@ -4,14 +4,14 @@
   "greeting": "Welcome, traveler. What brings you to Camelot?",
   "topics": {
     "root": {
-      "options": ["greeting", "round_table", "excalibur"]
+      "options": ["greeting", "round_table", "excalibur", "merlin"]
     },
     "greeting": {
       "keywords": ["hello", "hi", "greetings", "who", "how are you"],
       "speakerLine": "Greetings, traveler. I am King Arthur, ruler of Camelot, leader of the knights of the Round Table. How may I assist you on your journey?",
       "context": "Try asking about Excalibur, the Round Table, or Merlin",
       "rapportDelta": 1,
-      "options": ["round_table", "excalibur", "merlin"]
+      "options": ["excalibur", "round_table", "merlin"]
     },
     "round_table": {
       "keywords": ["round table", "knight", "knights"],
@@ -23,44 +23,72 @@
     "excalibur": {
       "keywords": ["excalibur"],
       "speakerLine": "Excalibur is the sword of destiny, bestowed upon me by the Lady of the Lake. It symbolizes my right to rule and the burden of leadership.",
-      "context": "Try asking about the lady of the lake, Merlin, or the sword in the stone",
+      "context": "Try asking about the lady of the lake, Merlin's role, or Excalibur's scabbard",
       "rapportDelta": 1,
-      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table", "merlin_excalibur"]
+      "options": ["lady_of_the_lake", "merlin_excalibur", "excalibur_scabbard"]
     },
-    "scabbard": {
+    "excalibur_scabbard": {
       "keywords": ["scabbard"],
       "speakerLine": "The scabbard of Excalibur is just as important as the sword itself. It protects the wielder from harm and symbolizes the responsibility that comes with power.",
-      "context": "Discussing the scabbard of Excalibur and its significance.",
+      "context": "Try asking about the Lady of the Lake or Merlin's role",
       "rapportDelta": 1,
-      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
+      "options": ["lady_of_the_lake", "merlin_excalibur"]
     },
     "lady_of_the_lake": {
       "keywords": ["lady of the lake", "lake"],
       "speakerLine": "The Lady of the Lake is a mystical figure who granted me Excalibur. She represents the magical and mysterious aspects of our world.",
-      "context": "Discussing the Lady of the Lake and her role in Arthurian legend.",
+      "context": "Try asking about Avalon, Excalibur's scabbard, or Merlin's role.",
       "rapportDelta": 1,
-      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
+      "options": ["avalon", "excalibur_scabbard", "merlin_excalibur"]
+    },
+    "avalon": {
+      "keywords": ["avalon"],
+      "speakerLine": "Avalon is a legendary island where Excalibur was forged.",
+      "context": "Try asking about Merlin or the Round Table.",
+      "rapportDelta": 1,
+      "options": ["merlin", "round_table"]
+    },
+    "merlin_excalibur": {
+      "keywords": ["merlin", "help"],
+      "speakerLine": "When my first blade shattered in battle, Merlin led me to the hidden lake where the Lady of the Lake rose from the waters to grant me Excalibur—and warned me to guard its scabbard above all else.",
+      "context": "Try asking about Excalibur's scabbard, the Lady of the Lake, or Merlin in general.",
+      "rapportDelta": 1,
+      "options": ["merlin", "excalibur_scabbard", "lady_of_the_lake"]
+    },
+    "merlin": {
+      "keywords": ["merlin", "wizard"],
+      "speakerLine": "Merlin is my trusted advisor and the greatest wizard of the age. His wisdom and magic guide me in my quest.",
+      "context": "Try asking about Merlin's backstory, magic or Arthur's upbringing.",
+      "rapportDelta": 1,
+      "options": ["merlin_backstory", "merlin_magic", "arthur_upbringing"]
+    },
+    "merlin_backstory": {
+      "keywords": ["merlin's backstory", "merlin's history", "backstory"],
+      "speakerLine": "Merlin was born half-demon and half-human, baptized as a child to turn his dark heritage toward good, and grew up with prophetic powers that made him the magical architect behind my rise.",
+      "context": "Try asking about Merlin's magic or Arthur's upbringing.",
+      "rapportDelta": 1,
+      "options": ["merlin_magic", "arthur_upbringing"]
+    },
+    "merlin_magic": {
+      "keywords": ["merlin's magic", "magic"],
+      "speakerLine": "Merlin's magic centers on prophecy, shape-shifting, and grand illusions, allowing him to see the future and orchestrate my destiny even though he cannot outsmart fate itself.",
+      "context": "Try asking about Merlin's backstory or Arthur's upbringing.",
+      "rapportDelta": 1,
+      "options": ["merlin_backstory", "arthur_upbringing"]
+    },
+    "arthur_upbringing": {
+      "keywords": ["upbringing", "childhood", "youth"],
+      "speakerLine": "I was raised in secrecy, unaware of my royal lineage. My upbringing was humble, and I learned the values of honor, courage, and justice from a young age.",
+      "context": "Try asking about the sword in the stone or Merlin's magic.",
+      "rapportDelta": 1,
+      "options": ["sword_in_the_stone", "merlin_magic"]
     },
     "sword_in_the_stone": {
       "keywords": ["sword in the stone", "stone"],
       "speakerLine": "The Sword in the Stone was a test of my worthiness to be king. Only the true king could pull it from the stone, and I was able to do so.",
-      "context": "Talking about the Sword in the Stone and its significance.",
+      "context": "Try asking about Excalibur or the Round Table.",
       "rapportDelta": 1,
-      "options": ["excalibur", "lady_of_the_lake", "sword_in_the_stone", "round_table"]
-    },
-    "melin": {
-      "keywords": ["merlin", "wizard"],
-      "speakerLine": "Merlin is my trusted advisor and the greatest wizard of the age. His wisdom and magic guide me in my quest.",
-      "context": "Discussing Merlin and his role in Arthurian legend.",
-      "rapportDelta": 1,
-      "options": ["merlin", "wizard", "magic", "round_table"]
-    },
-    "merlin_excalibur": {
-      "keywords": ["merlin", "excalibur", "help"],
-      "speakerLine": "When my first blade shattered in battle, Merlin led me to the hidden lake where the Lady of the Lake rose from the waters to grant me Excalibur—and warned me to guard its scabbard above all else.",
-      "context": "Discussing Merlin's influence on Arthur's life and the acquisition of Excalibur.",
-      "rapportDelta": 1,
-      "options": ["merlin", "excalibur", "lady_of_the_lake", "round_table"]
+      "options": ["excalibur", "round_table"]
     }
   },
   "fallback": {
