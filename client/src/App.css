@@ -20,6 +20,50 @@
   --input-border: #a8a29e;
 }
 
+[data-theme="dark"] {
+  --bg-page: #090d16;
+  --bg-container: #1e293b;
+  --border-container: #d97706;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: #334155;
+  --accent-primary: #d97706;
+  --accent-hover: #b45309;
+  --badge-bg: #451a03;
+  --badge-text: #fde68a;
+  --chat-bg: #0f172a;
+  --msg-arthur-bg: #292524;
+  --msg-arthur-border: #f59e0b;
+  --msg-user-bg: #334155;
+  --msg-user-border: #94a3b8;
+  --context-bg: #172033;
+  --context-text: #cbd5e1;
+  --input-bg: #0f172a;
+  --input-border: #475569;
+}
+
+[data-theme="colorblind"] {
+  --bg-page: #0f172a;
+  --bg-container: #ffffff;
+  --border-container: #000000;
+  --text-primary: #000000;
+  --text-muted: #1e293b;
+  --border-subtle: #000000;
+  --accent-primary: #005ab5;
+  --accent-hover: #004494;
+  --badge-bg: #e6f0fa;
+  --badge-text: #003d7a;
+  --chat-bg: #f8fafc;
+  --msg-arthur-bg: #fff3e0;
+  --msg-arthur-border: #d55e00;
+  --msg-user-bg: #e6f0fa;
+  --msg-user-border: #005ab5;
+  --context-bg: #f1f5f9;
+  --context-text: #000000;
+  --input-bg: #ffffff;
+  --input-border: #000000;
+}
+
 body {
   background-color: var(--bg-page);
   margin: 0;
@@ -138,5 +182,15 @@ body {
   border: 1px solid var(--input-border);
   border-radius: 6px;
   padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+.theme-select {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
   cursor: pointer;
 }

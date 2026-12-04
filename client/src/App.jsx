@@ -11,6 +11,12 @@ function App() {
   const [error, setError] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef(null);
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   async function startSession() {
     setError("");
@@ -22,7 +28,7 @@ function App() {
     setSessionId(payload.sessionId);
     setFigureName(payload.figureName);
     setState(payload.state);
-    setContextNote("Ask about the Round Table, Excalibur, Merlin, or the Saxons.");
+    setContextNote("");
     setMessages([{ sender: payload.figureName, text: payload.greeting }]);
   }
 
@@ -74,9 +80,21 @@ return (
           <h1>👑 {figureName} 👑</h1>
           <p className="subtitle">King of Camelot • Interactive Conversation</p>
         </div>
-        <p className="rapport-badge">
-          <strong>Rapport:</strong> {state.rapport}
-        </p>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.5rem" }}>
+          <p className="rapport-badge">
+            <strong>Rapport:</strong> {state.rapport}
+          </p>
+          <select
+            className="theme-select"
+            aria-label="Display theme"
+            value={theme}
+            onChange={(e) => setTheme(e.target.value)}
+          >
+            <option value="light">Parchment</option>
+            <option value="dark">Dark Mode</option>
+            <option value="colorblind">Colourblind</option>
+          </select>
+        </div>
       </header>
 
       {error && <p style={{ color: "crimson" }}>{error}</p>}
