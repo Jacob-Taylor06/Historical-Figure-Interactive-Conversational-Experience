@@ -215,3 +215,8 @@ body {
   align-items: center;
   gap: 1rem;
 }
+
+.btn-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -30,17 +30,25 @@ function App() {
 
   async function startSession() {
     setError("");
-    const response = await fetch("http://localhost:3001/api/session/start", {
-      method: "POST",
+    setIsTyping(false);
+    try {
+      const response = await fetch("http://localhost:3001/api/session/start", {
+        method: "POST",
     });
     const payload = await response.json();
-
+    if (!response.ok) {
+      setError(payload.error || "Something went wrong");
+      return;
+    }
     setSessionId(payload.sessionId);
     setFigureName(payload.figureName);
     setState(payload.state);
     setContextNote("");
     setMessages([{ sender: payload.figureName, text: payload.greeting }]);
+  } catch {
+    setError("Failed to connect to the server. Please try again later.");
   }
+}
 
   useEffect(() => {
     startSession();
@@ -54,7 +62,7 @@ function App() {
   // Send a user's message, show temporary typing feedback, and append the reply.
   async function handleSend(e) {
     e.preventDefault();
-    if (!inputText.trim()) return;
+    if (!inputText.trim() || isTyping) return; // Prevent sending empty messages or sending while waiting for a reply.
 
     const userMessage = inputText.trim();
     setInputText("");
@@ -64,10 +72,11 @@ function App() {
     setMessages((prev) => [...prev, { sender: "You", text: userMessage }]);
     setIsTyping(true);
 
-    const response = await fetch("http://localhost:3001/api/conversation/step", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sessionId, message: userMessage }),
+    try {
+      const response = await fetch("http://localhost:3001/api/conversation/step", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, message: userMessage }),
     });
 
     const payload = await response.json();
@@ -90,6 +99,10 @@ function App() {
       ...prev,
       { sender: figureName, text: payload.speakerLine },
     ]);
+  } catch {
+    setIsTyping(false);
+    setError("Failed to connect to the server. Please try again later.");
+    }
   }
 
   return (
@@ -143,9 +156,7 @@ function App() {
             />
           </div>
         </section>
-      )}
-
-      {error && <p style={{ color: "crimson" }}>{error}</p>}      
+      )}    
 
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
@@ -178,7 +189,7 @@ function App() {
           placeholder="Speak to King Arthur..."
           className="chat-input"
         />
-        <button type="submit" className="btn-send">
+        <button type="submit" className="btn-send" disabled={isTyping}>
           Send
         </button>
       </form>
