@@ -12,6 +12,15 @@ function App() {
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef(null);
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
+  const [showSettings, setShowSettings] = useState(false);
+  const [fontSize, setFontSize] = useState(
+    () => Number(localStorage.getItem("fontSize")) || 16
+  );
+
+  useEffect(() => {
+    document.documentElement.style.fontSize = `${fontSize}px`;
+    localStorage.setItem("fontSize", fontSize);
+  }, [fontSize]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -84,18 +93,49 @@ return (
           <p className="rapport-badge">
             <strong>Rapport:</strong> {state.rapport}
           </p>
-          <select
+          <button
+            type="button"
             className="theme-select"
-            aria-label="Display theme"
-            value={theme}
-            onChange={(e) => setTheme(e.target.value)}
+            onClick={() => setShowSettings((prev) => !prev)}
           >
-            <option value="light">Parchment</option>
-            <option value="dark">Dark Mode</option>
-            <option value="colorblind">Colourblind</option>
-          </select>
+            {showSettings ? "✕ Close" : "⚙️ Settings"}
+          </button>
         </div>
       </header>
+
+      {showSettings && (
+        <section className="settings">
+          <div className="setting-row">
+            <label htmlFor="theme-select"><strong>Display Theme</strong></label>
+            <select
+              id="theme-select"
+              className="theme-select"
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+            >
+              <option value="light">Parchment</option>
+              <option value="dark">Dark Mode</option>
+              <option value="colorblind">Colourblind</option>
+            </select>
+          </div>
+
+          <div className="setting-row">
+            <label htmlFor="font-slider">
+              <strong>Text Size ({fontSize}px)</strong>
+            </label>
+            <input
+              id="font-slider"
+              type="range"
+              min="14"
+              max="22"
+              value={fontSize}
+              onChange={(e) => setFontSize(Number(e.target.value))}
+            />
+          </div>
+        </section>
+      )}
+
+      {error && <p style={{ color: "crimson" }}>{error}</p>}      
 
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
