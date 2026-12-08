@@ -16,9 +16,37 @@
     "round_table": {
       "keywords": ["round table", "knight", "knights"],
       "speakerLine": "The Round Table is a symbol of equality and unity among my knights. Each knight has an equal voice, and we strive to uphold justice and honor.",
-      "context": "Try asking about my knights",
+      "context": "Try asking about my knights, Lancelot, or the Siege Perilous",
       "rapportDelta": 1,
-      "options": ["round_table", "excalibur"]
+      "options": ["knights", "lancelot", "siege_perilous"]
+    },
+    "knights": {
+      "keywords": ["knights", "knight"],
+      "speakerLine": "My knights are the bravest and most honorable men in the land. They are bound by a code of chivalry and serve to protect the realm.",
+      "context": "Try asking about Lancelot or the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["lancelot", "siege_perilous"]
+    },
+    "lancelot": {
+      "keywords": ["lancelot"],
+      "speakerLine": "Sir Lancelot is my most trusted and Camelot's greatest knight, though torn between his loyalty to me and his heart.",
+      "context": "Try asking about Queen Guinevere or the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["guinevere", "siege_perilous"]
+    },
+    "guinevere": {
+      "keywords": ["guinevere", "queen"],
+      "speakerLine": "Queen Guinevere is my beloved wife and the queen of Camelot. Her grace and wisdom are unmatched, though our love has faced many trials.",
+      "context": "Try asking about the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["siege_perilous"]
+    },
+    "siege_perilous": {
+      "keywords": ["siege perilous", "perilous"],
+      "speakerLine": "The Siege Perilous is a seat at the Round Table reserved for the knight destined to find the Holy Grail. It is said that any unworthy knight who sits there will meet with disaster.",
+      "context": "Try asking about Lancelot, the knights of the Round Table, or Merlin",
+      "rapportDelta": 1,
+      "options": ["lancelot", "knights", "merlin"]
     },
     "excalibur": {
       "keywords": ["excalibur"],
