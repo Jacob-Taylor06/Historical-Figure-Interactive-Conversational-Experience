@@ -22,6 +22,7 @@ function App() {
     localStorage.setItem("fontSize", fontSize);
   }, [fontSize]);
 
+  // Apply the selected theme to the document and persist it across visits.
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
@@ -45,10 +46,12 @@ function App() {
     startSession();
   }, []);
 
+  // Keep the newest message visible whenever the transcript or typing state changes.
   useEffect(() => {
-      chatEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }, [messages, isTyping]);
+    chatEndRef.current.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isTyping]);
 
+  // Send a user's message, show temporary typing feedback, and append the reply.
   async function handleSend(e) {
     e.preventDefault();
     if (!inputText.trim()) return;
@@ -56,6 +59,8 @@ function App() {
     const userMessage = inputText.trim();
     setInputText("");
     setError("");
+
+    // Add the user's line before requesting a server-generated response.
     setMessages((prev) => [...prev, { sender: "You", text: userMessage }]);
     setIsTyping(true);
 
@@ -66,23 +71,28 @@ function App() {
     });
 
     const payload = await response.json();
+
+    // Stop the typing indicator and display an API error if one occurred.
     if (!response.ok) {
       setIsTyping(false);
       setError(payload.error || "Something went wrong");
       return;
     }
 
+    // Briefly delay the reply to make the typing state perceptible.
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsTyping(false);
     setState(payload.state);
     setContextNote(payload.context);
+
+    // Append the historical figure's response to the visible conversation.
     setMessages((prev) => [
       ...prev,
       { sender: figureName, text: payload.speakerLine },
     ]);
   }
 
-return (
+  return (
     <main className="app-container">
       <header className="app-header">
         <div>
@@ -139,6 +149,7 @@ return (
 
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
+      {/* Render each message with a role-specific visual style. */}
       <div className="chat-box">
         {messages.map((msg, index) => (
           <p
@@ -156,6 +167,7 @@ return (
         <div ref={chatEndRef} />
       </div>
 
+      {/* Display the server's suggested next topics when available. */}
       {contextNote && <p className="context-note">📜 {contextNote}</p>}
 
       <form onSubmit={handleSend} className="chat-form">
