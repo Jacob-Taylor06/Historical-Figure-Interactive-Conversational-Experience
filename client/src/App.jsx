@@ -18,7 +18,7 @@ function App() {
   );
 
   useEffect(() => {
-    document.documentElement.style.fontSize = `${fontSize}px`;
+    document.documentElement.style.setProperty("--font-size", `${fontSize}px`);
     localStorage.setItem("fontSize", fontSize);
   }, [fontSize]);
 
