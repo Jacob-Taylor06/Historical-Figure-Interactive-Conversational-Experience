@@ -1,7 +1,23 @@
 import { useEffect, useState, useRef } from "react";
 import "./App.css";
 
+function TypingIndicator({ name }) {
+  const [dots, setDots] = useState(1);
+
+  useEffect(() => {
+    const timer = setInterval(() => setDots(count => (count % 3) + 1), 400);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <p className="msg msg-arthur" role="status">
+      <em>{name} is typing<span aria-hidden="true" style={{ display: "inline-block", width: "1em" }}>{".".repeat(dots)}</span></em>
+    </p>
+  );
+}
+
 function App() {
+  const sessionVersion = useRef(0);
   const [sessionId, setSessionId] = useState("");
   const [figureName, setFigureName] = useState("King Arthur");
   const [messages, setMessages] = useState([]);
@@ -29,26 +45,30 @@ function App() {
   }, [theme]);
 
   async function startSession() {
+    const version = ++sessionVersion.current;
+    setSessionId("");
     setError("");
     setIsTyping(false);
     try {
       const response = await fetch("http://localhost:3001/api/session/start", {
         method: "POST",
-    });
-    const payload = await response.json();
-    if (!response.ok) {
-      setError(payload.error || "Something went wrong");
-      return;
+      });
+      const payload = await response.json();
+      if (version !== sessionVersion.current) return;
+      if (!response.ok) {
+        setError(payload.error || "Something went wrong");
+        return;
+      }
+      setSessionId(payload.sessionId);
+      setFigureName(payload.figureName);
+      setState(payload.state);
+      setContextNote("");
+      setMessages([{ sender: payload.figureName, text: payload.greeting }]);
+    } catch {
+      if (version !== sessionVersion.current) return;
+      setError("Failed to connect to the server. Please try again later.");
     }
-    setSessionId(payload.sessionId);
-    setFigureName(payload.figureName);
-    setState(payload.state);
-    setContextNote("");
-    setMessages([{ sender: payload.figureName, text: payload.greeting }]);
-  } catch {
-    setError("Failed to connect to the server. Please try again later.");
   }
-}
 
   useEffect(() => {
     startSession();
@@ -62,13 +82,13 @@ function App() {
   // Send a user's message, show temporary typing feedback, and append the reply.
   async function handleSend(e) {
     e.preventDefault();
-    if (!inputText.trim() || isTyping) return; // Prevent sending empty messages or sending while waiting for a reply.
-
     const userMessage = inputText.trim();
+    if (!sessionId || !userMessage || isTyping) return;
+
+    const version = sessionVersion.current;
+    const startedAt = performance.now();
     setInputText("");
     setError("");
-
-    // Add the user's line before requesting a server-generated response.
     setMessages((prev) => [...prev, { sender: "You", text: userMessage }]);
     setIsTyping(true);
 
@@ -77,31 +97,34 @@ function App() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId, message: userMessage }),
-    });
+      });
+      const payload = await response.json();
+      if (version !== sessionVersion.current) return;
+      if (!response.ok) {
+        setError(payload.error || "Something went wrong");
+        return;
+      }
 
-    const payload = await response.json();
+      // Longer replies take more time. Count time already spent waiting for the server.
+      const typingMs = 1200 + Math.min(payload.speakerLine.length * 10, 1800) + Math.random() * 1000;
+      const remainingMs = typingMs - (performance.now() - startedAt);
+      if (remainingMs > 0) {
+        await new Promise(resolve => setTimeout(resolve, remainingMs));
+      }
+      if (version !== sessionVersion.current) return;
 
-    // Stop the typing indicator and display an API error if one occurred.
-    if (!response.ok) {
-      setIsTyping(false);
-      setError(payload.error || "Something went wrong");
-      return;
-    }
-
-    // Briefly delay the reply to make the typing state perceptible.
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsTyping(false);
-    setState(payload.state);
-    setContextNote(payload.context);
-
-    // Append the historical figure's response to the visible conversation.
-    setMessages((prev) => [
-      ...prev,
-      { sender: figureName, text: payload.speakerLine },
-    ]);
-  } catch {
-    setIsTyping(false);
-    setError("Failed to connect to the server. Please try again later.");
+      setState(payload.state);
+      setContextNote(payload.context);
+      setMessages((prev) => [
+        ...prev,
+        { sender: figureName, text: payload.speakerLine },
+      ]);
+    } catch {
+      if (version === sessionVersion.current) {
+        setError("Failed to connect to the server. Please try again later.");
+      }
+    } finally {
+      if (version === sessionVersion.current) setIsTyping(false);
     }
   }
 
@@ -156,7 +179,7 @@ function App() {
             />
           </div>
         </section>
-      )}    
+      )}  
 
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
@@ -170,11 +193,7 @@ function App() {
             <strong>{msg.sender}:</strong> {msg.text}
           </p>
         ))}
-        {isTyping && (
-          <p className="msg msg-arthur">
-            <strong>{figureName}:</strong> <em>Typing...</em>
-          </p>
-        )}
+        {isTyping && <TypingIndicator name={figureName} />}
         <div ref={chatEndRef} />
       </div>
 
@@ -189,7 +208,7 @@ function App() {
           placeholder="Speak to King Arthur..."
           className="chat-input"
         />
-        <button type="submit" className="btn-send" disabled={isTyping}>
+        <button type="submit" className="btn-send" disabled={!sessionId || isTyping}>
           Send
         </button>
       </form>
