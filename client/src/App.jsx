@@ -1,6 +1,24 @@
 import { useEffect, useState, useRef } from "react";
 import "./App.css";
 
+const IDLE_SECONDS = [10, 30, 60, 120, 0];
+const IDLE_LINES = [
+  "Hast thou fallen silent, or art thou pondering thy next question?",
+  "The hall grows quiet. What wouldst thou ask of me?",
+  "Merlin once made me wait three days for an answer. Take thy time.",
+  "There is a seat by the fire if thou wouldst linger awhile.",
+  "Shall I tell thee why my knights gather at a round table?",
+  "The bards sing many tales of Excalibur. Which hast thou heard?",
+  "Even a king must sometimes pause to find the right words.",
+  "I am still here, traveller. Speak when thou art ready.",
+];
+
+const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
+
+function createMessage(sender, text, idle = false) {
+  return { sender, text, idle, sentAt: new Date() };
+}
+
 function TypingIndicator({ name }) {
   const [dots, setDots] = useState(1);
 
@@ -17,6 +35,11 @@ function TypingIndicator({ name }) {
 }
 
 function App() {
+  const [idleSeconds, setIdleSeconds] = useState(() => {
+    const saved = Number(localStorage.getItem("arthurIdleSeconds") ?? 60);
+    return IDLE_SECONDS.includes(saved) ? saved : 60;
+  });
+  const lastIdleLine = useRef(null);
   const sessionVersion = useRef(0);
   const [sessionId, setSessionId] = useState("");
   const [figureName, setFigureName] = useState("King Arthur");
@@ -63,7 +86,7 @@ function App() {
       setFigureName(payload.figureName);
       setState(payload.state);
       setContextNote("");
-      setMessages([{ sender: payload.figureName, text: payload.greeting }]);
+      setMessages([createMessage(payload.figureName, payload.greeting)]);
     } catch {
       if (version !== sessionVersion.current) return;
       setError("Failed to connect to the server. Please try again later.");
@@ -79,6 +102,39 @@ function App() {
     chatEndRef.current.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
+  // Each edit or new reply starts a fresh countdown, even with an unfinished draft.
+  useEffect(() => {
+    if (!idleSeconds || !sessionId || isTyping || error || messages.at(-1)?.idle) return;
+
+    const deadline = Date.now() + idleSeconds * 1000;
+    let timer;
+    let sent = false;
+    function checkIdle() {
+      clearTimeout(timer);
+      if (sent) return;
+      const remaining = deadline - Date.now();
+      if (remaining > 0) {
+        timer = setTimeout(checkIdle, remaining);
+        return;
+      }
+
+      const choices = IDLE_LINES.filter(line => line !== lastIdleLine.current);
+      const line = choices[Math.floor(Math.random() * choices.length)];
+      lastIdleLine.current = line;
+      sent = true;
+      const prompt = createMessage(figureName, line, true);
+      setMessages(prev => [...prev, prompt]);
+    }
+
+    checkIdle();
+    // Background tabs can delay timers. Catch up on return without resetting the deadline.
+    document.addEventListener("visibilitychange", checkIdle);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", checkIdle);
+    };
+  }, [idleSeconds, sessionId, isTyping, error, inputText, messages, figureName]);
+
   // Send a user's message, show temporary typing feedback, and append the reply.
   async function handleSend(e) {
     e.preventDefault();
@@ -89,7 +145,8 @@ function App() {
     const startedAt = performance.now();
     setInputText("");
     setError("");
-    setMessages((prev) => [...prev, { sender: "You", text: userMessage }]);
+    const outgoing = createMessage("You", userMessage);
+    setMessages((prev) => [...prev, outgoing]);
     setIsTyping(true);
 
     try {
@@ -115,10 +172,8 @@ function App() {
 
       setState(payload.state);
       setContextNote(payload.context);
-      setMessages((prev) => [
-        ...prev,
-        { sender: figureName, text: payload.speakerLine },
-      ]);
+      const reply = createMessage(figureName, payload.speakerLine);
+      setMessages((prev) => [...prev, reply]);
     } catch {
       if (version === sessionVersion.current) {
         setError("Failed to connect to the server. Please try again later.");
@@ -151,6 +206,24 @@ function App() {
 
       {showSettings && (
         <section className="settings">
+          <div className="setting-row">
+            <label htmlFor="idle-delay"><strong>Idle message after</strong></label>
+            <select
+              id="idle-delay"
+              className="theme-select"
+              value={idleSeconds}
+              onChange={(event) => {
+                localStorage.setItem("arthurIdleSeconds", event.target.value);
+                setIdleSeconds(Number(event.target.value));
+              }}
+            >
+              {IDLE_SECONDS.map(seconds => (
+                <option key={seconds} value={seconds}>
+                  {seconds ? seconds + " seconds" : "Off"}
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="setting-row">
             <label htmlFor="theme-select"><strong>Display Theme</strong></label>
             <select
@@ -191,6 +264,13 @@ function App() {
             className={msg.sender === figureName ? "msg msg-arthur" : "msg msg-user"}
           >
             <strong>{msg.sender}:</strong> {msg.text}
+            <time
+              dateTime={msg.sentAt.toISOString()}
+              title={msg.sentAt.toLocaleString()}
+              style={{ display: "block", textAlign: "right", marginTop: "0.25em", fontSize: "0.8em", fontVariantNumeric: "tabular-nums", opacity: 0.85 }}
+            >
+              {clock.format(msg.sentAt)}
+            </time>
           </p>
         ))}
         {isTyping && <TypingIndicator name={figureName} />}
