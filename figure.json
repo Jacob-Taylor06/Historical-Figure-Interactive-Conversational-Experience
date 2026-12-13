@@ -1,0 +1,127 @@
+{
+  "figureName": "King Arthur",
+  "initialState": { "rapport": 0, "currentTopic": "root" },
+  "greeting": "Welcome, traveler. What brings you to Camelot?",
+  "topics": {
+    "root": {
+      "options": ["greeting", "round_table", "excalibur", "merlin"]
+    },
+    "greeting": {
+      "keywords": ["hello", "hi", "greetings", "who are you", "how are you"],
+      "speakerLine": "Greetings, traveler. I am King Arthur, ruler of Camelot, leader of the knights of the Round Table. How may I assist you on your journey?",
+      "context": "Try asking about Excalibur, the Round Table, or Merlin",
+      "rapportDelta": 1,
+      "options": ["excalibur", "round_table", "merlin"]
+    },
+    "round_table": {
+      "keywords": ["round table", "knight", "knights"],
+      "speakerLine": "The Round Table is a symbol of equality and unity among my knights. Each knight has an equal voice, and we strive to uphold justice and honor.",
+      "context": "Try asking about my knights, Lancelot, or the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["knights", "lancelot", "siege_perilous"]
+    },
+    "knights": {
+      "keywords": ["knights", "knight"],
+      "speakerLine": "My knights are the bravest and most honorable men in the land. They are bound by a code of chivalry and serve to protect the realm.",
+      "context": "Try asking about Lancelot or the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["lancelot", "siege_perilous"]
+    },
+    "lancelot": {
+      "keywords": ["lancelot"],
+      "speakerLine": "Sir Lancelot is my most trusted and Camelot's greatest knight, though torn between his loyalty to me and his heart.",
+      "context": "Try asking about Queen Guinevere or the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["guinevere", "siege_perilous"]
+    },
+    "guinevere": {
+      "keywords": ["guinevere", "queen"],
+      "speakerLine": "Queen Guinevere is my beloved wife and the queen of Camelot. Her grace and wisdom are unmatched, though our love has faced many trials.",
+      "context": "Try asking about the Siege Perilous",
+      "rapportDelta": 1,
+      "options": ["siege_perilous"]
+    },
+    "siege_perilous": {
+      "keywords": ["siege perilous", "perilous"],
+      "speakerLine": "The Siege Perilous is a seat at the Round Table reserved for the knight destined to find the Holy Grail. It is said that any unworthy knight who sits there will meet with disaster.",
+      "context": "Try asking about Lancelot, the knights of the Round Table, or Merlin",
+      "rapportDelta": 1,
+      "options": ["lancelot", "knights", "merlin"]
+    },
+    "excalibur": {
+      "keywords": ["excalibur"],
+      "speakerLine": "Excalibur is the sword of destiny, bestowed upon me by the Lady of the Lake. It symbolizes my right to rule and the burden of leadership.",
+      "context": "Try asking about the lady of the lake, Merlin's role, or Excalibur's scabbard",
+      "rapportDelta": 1,
+      "options": ["lady_of_the_lake", "merlin_excalibur", "excalibur_scabbard"]
+    },
+    "excalibur_scabbard": {
+      "keywords": ["scabbard"],
+      "speakerLine": "The scabbard of Excalibur is just as important as the sword itself. It protects the wielder from harm and symbolizes the responsibility that comes with power.",
+      "context": "Try asking about the Lady of the Lake or Merlin's role",
+      "rapportDelta": 1,
+      "options": ["lady_of_the_lake", "merlin_excalibur"]
+    },
+    "lady_of_the_lake": {
+      "keywords": ["lady of the lake", "lake"],
+      "speakerLine": "The Lady of the Lake is a mystical figure who granted me Excalibur. She represents the magical and mysterious aspects of our world.",
+      "context": "Try asking about Avalon, Excalibur's scabbard, or Merlin's role.",
+      "rapportDelta": 1,
+      "options": ["avalon", "excalibur_scabbard", "merlin_excalibur"]
+    },
+    "avalon": {
+      "keywords": ["avalon"],
+      "speakerLine": "Avalon is a legendary island where Excalibur was forged.",
+      "context": "Try asking about Merlin or the Round Table.",
+      "rapportDelta": 1,
+      "options": ["merlin", "round_table"]
+    },
+    "merlin_excalibur": {
+      "keywords": ["merlin", "help"],
+      "speakerLine": "When my first blade shattered in battle, Merlin led me to the hidden lake where the Lady of the Lake rose from the waters to grant me Excalibur—and warned me to guard its scabbard above all else.",
+      "context": "Try asking about Excalibur's scabbard, the Lady of the Lake, or Merlin in general.",
+      "rapportDelta": 1,
+      "options": ["merlin", "excalibur_scabbard", "lady_of_the_lake"]
+    },
+    "merlin": {
+      "keywords": ["merlin", "wizard"],
+      "speakerLine": "Merlin is my trusted advisor and the greatest wizard of the age. His wisdom and magic guide me in my quest.",
+      "context": "Try asking about Merlin's backstory, magic or Arthur's upbringing.",
+      "rapportDelta": 1,
+      "options": ["merlin_backstory", "merlin_magic", "arthur_upbringing"]
+    },
+    "merlin_backstory": {
+      "keywords": ["merlin's backstory", "merlin's history", "backstory"],
+      "speakerLine": "Merlin was born half-demon and half-human, baptized as a child to turn his dark heritage toward good, and grew up with prophetic powers that made him the magical architect behind my rise.",
+      "context": "Try asking about Merlin's magic or Arthur's upbringing.",
+      "rapportDelta": 1,
+      "options": ["merlin_magic", "arthur_upbringing"]
+    },
+    "merlin_magic": {
+      "keywords": ["merlin's magic", "magic"],
+      "speakerLine": "Merlin's magic centers on prophecy, shape-shifting, and grand illusions, allowing him to see the future and orchestrate my destiny even though he cannot outsmart fate itself.",
+      "context": "Try asking about Merlin's backstory or Arthur's upbringing.",
+      "rapportDelta": 1,
+      "options": ["merlin_backstory", "arthur_upbringing"]
+    },
+    "arthur_upbringing": {
+      "keywords": ["upbringing", "childhood", "youth"],
+      "speakerLine": "I was raised in secrecy, unaware of my royal lineage. My upbringing was humble, and I learned the values of honor, courage, and justice from a young age.",
+      "context": "Try asking about the sword in the stone or Merlin's magic.",
+      "rapportDelta": 1,
+      "options": ["sword_in_the_stone", "merlin_magic"]
+    },
+    "sword_in_the_stone": {
+      "keywords": ["sword in the stone", "stone"],
+      "speakerLine": "The Sword in the Stone was a test of my worthiness to be king. Only the true king could pull it from the stone, and I was able to do so.",
+      "context": "Try asking about Excalibur or the Round Table.",
+      "rapportDelta": 1,
+      "options": ["excalibur", "round_table"]
+    }
+  },
+  "fallback": {
+  "speakerLine": "Speak plainly, traveler.",
+  "context": "Try asking about a suggested topic from a previous response.",
+  "rapportDelta": 0
+  }
+}
