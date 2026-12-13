@@ -7,7 +7,7 @@
       "options": ["greeting", "round_table", "excalibur", "merlin"]
     },
     "greeting": {
-      "keywords": ["hello", "hi", "greetings", "who", "how are you"],
+      "keywords": ["hello", "hi", "greetings", "who are you", "how are you"],
       "speakerLine": "Greetings, traveler. I am King Arthur, ruler of Camelot, leader of the knights of the Round Table. How may I assist you on your journey?",
       "context": "Try asking about Excalibur, the Round Table, or Merlin",
       "rapportDelta": 1,
